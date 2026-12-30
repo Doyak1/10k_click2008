@@ -1,0 +1,86 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>만클릭 | 하루 330원의 기적</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap');
+:root{--bg:#fff;--ink:#213a35;--soft:#eaf6f1;--me:#ffd25a;--you:#ff8f7a;--us:#79c9a9;--line:#cfe3db;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#12211e;--ink:#e8f3ef;--soft:#1b302b;--line:#33504a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Gowun Dodum',sans-serif;word-break:keep-all}
+h1,h2,h3{font-family:Jua,sans-serif;font-weight:400;line-height:1.3}
+h1{font-size:clamp(2.4rem,8vw,4.5rem);margin:0 0 .3em}h2{font-size:2rem}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 5%;display:flex;flex-wrap:wrap;gap:4px 18px;z-index:2}
+a{color:inherit}nav a{text-decoration:none}
+section{padding:56px max(5%,calc(50% - 480px))}.tint{background:var(--soft)}
+.btn{display:inline-block;padding:12px 22px;border-radius:40px;border:2px solid var(--ink);text-decoration:none;margin:4px}
+.main{background:var(--me);color:#213a35;border-color:var(--me)}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg)}.card img{max-width:100%}
+.circles{display:flex;justify-content:center;flex-wrap:wrap}
+.circles div{width:220px;height:220px;border-radius:50%;margin:-6px;display:grid;place-content:center;text-align:center;color:#213a35;mix-blend-mode:normal}
+.circles b{font:2rem Jua}
+input,select{font:inherit;padding:8px;margin:0 8px 16px 0}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:8px}
+#mascot img{width:min(100%,460px);background:#fff;border-radius:24px;padding:12px}
+.tint#top{background:var(--bg)}
+</style></head><body>
+<nav><a href="#top"><b>만클릭</b></a><a href="#life">공공생활</a><a href="#about">만클릭 소개</a><a href="#people">만난 사람들</a><a href="#giving">나눔의 기록</a><a href="#impact">함께 만든 변화</a><a href="#live">LIVE</a></nav>
+
+<section id="top" class="center tint">
+<div id="mascot"></div>
+<h1>하루 330원의 기적</h1>
+<h2>나 하나 바뀐다고 세상이 바뀐다!</h2>
+<p>한 사람의 작은 실천이 누군가의 삶을 변화시키고,<br>그 변화가 모여 더 행복한 세상을 만들어갑니다.</p>
+<p>나를 위하고, 너를 위하고, 우리가 함께 행복해지는 삶.<br>공공생활과 함께 시작해 보세요.</p>
+<a class="btn" href="#about">만클릭 알아보기</a><a class="btn main join">공공생활 회원 가입하기</a>
+<div class="grid" id="stats" style="margin-top:36px"></div>
+</section>
+
+<section id="life" class="center">
+<h2>나, 너, 우리가 함께 행복해지는 삶</h2>
+<p>공공생활은 나만의 행복에서 벗어나 다른 사람과 사회의 행복을 함께 생각하고 실천하는 삶의 방식입니다. 월 회비 3만 원이 세 곳에 똑같이 쓰입니다.</p>
+<div class="circles">
+<div style="background:var(--me)"><b>나</b>10,000원<br>회원의 복지와 행복</div>
+<div style="background:var(--you)"><b>너</b>10,000원<br>만클릭 기부</div>
+<div style="background:var(--us)"><b>우리</b>10,000원<br>공익활동·비영리단체 운영</div></div>
+<p>'너'를 위한 1만 원이 만클릭 후원금입니다. 하루로 나누면 약 330원입니다.</p>
+</section>
+
+<section id="about" class="tint">
+<h2>작은 마음이 모이는 만클릭</h2>
+<p>만클릭은 누구나 일상에서 작은 나눔을 실천할 수 있는 프로젝트입니다. 회원은 기부금을 내는 데 그치지 않고 나눔의 방향을 함께 만듭니다.</p>
+<ol class="grid"><li class="card">회원들이 매월 1만 원씩 모읍니다</li><li class="card">매월 생방송을 진행합니다</li><li class="card">추첨으로 당첨자를 정합니다</li><li class="card">당첨자가 후원처를 결정합니다</li><li class="card">모인 후원금을 전달합니다</li><li class="card">과정과 결과를 회원과 나눕니다</li></ol>
+<p>또한 삶의 경험에서 출발해 이웃과 사회를 위해 실천하는 사람들을 만나, 우리가 만들 수 있는 변화를 함께 생각합니다.</p>
+</section>
+
+<section id="people"><h2>만클릭이 만난 사람들</h2>
+<input id="q" type="search" placeholder="회차 또는 이름" aria-label="회차 또는 이름 검색">
+<select id="cat" aria-label="활동 분야"><option value="">모든 분야</option></select>
+<div class="grid" id="list"></div></section>
+
+<section id="giving" class="tint"><h2>나눔의 기록</h2><div class="grid" id="gifts"></div></section>
+
+<section id="impact"><h2>함께 만든 변화</h2><table id="sum"></table>
+<p>월별 회원 증가, 누적 후원금, 지역·분야별 현황, 연간 활동보고서는 확인된 자료가 등록된 후 공개합니다.</p></section>
+
+<section id="live" class="tint center"><h2>만클릭 LIVE</h2>
+<p>매월 첫째 주 수요일 오후 8시, 유튜브 생방송</p><div id="next"></div></section>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), D=DATA, won=n=>n.toLocaleString('ko-KR')+'원';
+const link=(u,t)=>u?`<p><a href="${u}" target="_blank" rel="noopener">${t}</a></p>`:'';
+const img=u=>u?`<img src="${u}" alt="">`:'', p=(l,v)=>v?`<p>${l}: ${v}</p>`:'';
+$("#mascot").innerHTML=D.mascot?`<img src="${D.mascot}" alt="만클릭 프로젝트 로고">`:"";
+$('#stats').innerHTML=[['현재 공공생활 회원',D.members+'명'],['월 후원금 조성 규모 (전원 정상 납부 기준)','약 '+D.members+'만 원'],['최근 확인된 방송',D.latestEpisode+'회'],['월 회비','3만 원']].map(([a,b])=>`<div class="card"><h2>${b}</h2>${a}</div>`).join('');
+document.querySelectorAll('.join').forEach(a=>{if(D.joinUrl)a.href=D.joinUrl;else{a.href='#top';a.onclick=()=>a.textContent='가입 안내를 준비하고 있습니다'}});
+['교육','환경 및 생태','공동체','돌봄 및 복지','봉사활동','인권 및 다양성','문화 및 예술','기타 사회적 실천'].forEach(c=>$('#cat').add(new Option(c)));
+function list(){const q=$('#q').value.trim(),c=$('#cat').value;
+$('#list').innerHTML=D.interviews.filter(i=>(!c||i.category===c)&&`${i.ep}회 ${i.name}`.includes(q)).map(i=>`<article class="card">${img(i.photo)}<h3>${i.title}</h3><p>${i.ep}회, ${i.category}</p>${p('주요 활동',i.intro)}${p('핵심 내용',i.summary)}${p('만든 변화',i.change)}${link(i.youtube,'인터뷰 영상 보기')}${link(i.cardnews,'카드뉴스 보기')}</article>`).join('')||'<p>해당하는 인터뷰가 아직 없습니다.</p>'}
+$('#q').oninput=$('#cat').onchange=list;list();
+$('#gifts').innerHTML=D.donations.map(d=>`<article class="card">${img(d.photo)}<h3>${d.place}</h3><p>${d.ep}회, 당첨 회원 ${d.winner}</p><h3>${won(d.amount)}</h3><p>${d.reason}</p>${p('전달일',d.date)}${p('사용 목적',d.use)}${p('이후 소식',d.after)}${link(d.video,'전달 영상 보기')}</article>`).join('');
+$('#sum').innerHTML=`<tr><td>현재 회원</td><td>${D.members}명</td></tr><tr><td>확인된 방송 회차</td><td>${D.latestEpisode}회</td></tr><tr><td>등록된 후원처</td><td>${D.donations.map(d=>d.place).join(', ')}</td></tr>`;
+function firstWed(){const now=new Date();for(let m=0;m<3;m++){const d=new Date(Date.UTC(now.getFullYear(),now.getMonth()+m,1,11));d.setUTCDate(1+(3-d.getUTCDay()+7)%7);if(d>now)return d.toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'full'})+' 오후 8시'}}
+$('#next').innerHTML=`<h3>다음 방송: ${D.next.date||firstWed()}</h3><p>다음 출연자: ${D.next.guest||'추후 안내'}</p>${link(D.liveUrl,'생방송 보기 · 다시보기')}${D.notices.map(n=>p('공지',n)).join('')}${D.drawResults.map(n=>p('추첨 결과',n)).join('')}`;
+</script></body></html>
