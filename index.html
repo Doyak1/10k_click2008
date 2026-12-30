@@ -24,6 +24,8 @@ input,select{font:inherit;padding:8px;margin:0 8px 16px 0}
 table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:8px}
 #mascot img{width:min(100%,460px);background:#fff;border-radius:24px;padding:12px}
 .tint#top{background:var(--bg)}
+#names{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+#names li{background:var(--soft);border-radius:10px;padding:4px}
 </style></head><body>
 <nav><a href="#top"><b>만클릭</b></a><a href="#life">공공생활</a><a href="#about">만클릭 소개</a><a href="#people">만난 사람들</a><a href="#giving">나눔의 기록</a><a href="#impact">함께 만든 변화</a><a href="#live">LIVE</a></nav>
 
@@ -35,6 +37,7 @@ table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line)
 <p>나를 위하고, 너를 위하고, 우리가 함께 행복해지는 삶.<br>공공생활과 함께 시작해 보세요.</p>
 <a class="btn" href="#about">만클릭 알아보기</a><a class="btn main join">공공생활 회원 가입하기</a>
 <div class="grid" id="stats" style="margin-top:36px"></div>
+<div class="card" style="margin-top:18px"><h2 id="stitle"></h2><p><b id="winner"></b></p><ul id="names"></ul></div>
 </section>
 
 <section id="life" class="center">
@@ -73,14 +76,17 @@ const $=s=>document.querySelector(s), D=DATA, won=n=>n.toLocaleString('ko-KR')+'
 const link=(u,t)=>u?`<p><a href="${u}" target="_blank" rel="noopener">${t}</a></p>`:'';
 const img=u=>u?`<img src="${u}" alt="">`:'', p=(l,v)=>v?`<p>${l}: ${v}</p>`:'';
 $("#mascot").innerHTML=D.mascot?`<img src="${D.mascot}" alt="만클릭 프로젝트 로고">`:"";
+$('#stitle').textContent=`${D.supporters.month}에 함께해 주신 ${D.supporters.names.length}분`;
+$('#winner').textContent=D.drawResults.length?'🎉 '+D.drawResults.at(-1):'';
+$('#names').innerHTML=D.supporters.names.map(n=>`<li>${n}</li>`).join('');
 $('#stats').innerHTML=[['현재 공공생활 회원',D.members+'명'],['월 후원금 조성 규모 (전원 정상 납부 기준)','약 '+D.members+'만 원'],['최근 확인된 방송',D.latestEpisode+'회'],['월 회비','3만 원']].map(([a,b])=>`<div class="card"><h2>${b}</h2>${a}</div>`).join('');
 document.querySelectorAll('.join').forEach(a=>{if(D.joinUrl)a.href=D.joinUrl;else{a.href='#top';a.onclick=()=>a.textContent='가입 안내를 준비하고 있습니다'}});
 ['교육','환경 및 생태','공동체','돌봄 및 복지','봉사활동','인권 및 다양성','문화 및 예술','기타 사회적 실천'].forEach(c=>$('#cat').add(new Option(c)));
 function list(){const q=$('#q').value.trim(),c=$('#cat').value;
 $('#list').innerHTML=D.interviews.filter(i=>(!c||i.category===c)&&`${i.ep}회 ${i.name}`.includes(q)).map(i=>`<article class="card">${img(i.photo)}<h3>${i.title}</h3><p>${i.ep}회, ${i.category}</p>${p('주요 활동',i.intro)}${p('핵심 내용',i.summary)}${p('만든 변화',i.change)}${link(i.youtube,'인터뷰 영상 보기')}${link(i.cardnews,'카드뉴스 보기')}</article>`).join('')||'<p>해당하는 인터뷰가 아직 없습니다.</p>'}
 $('#q').oninput=$('#cat').onchange=list;list();
-$('#gifts').innerHTML=D.donations.map(d=>`<article class="card">${img(d.photo)}<h3>${d.place}</h3><p>${d.ep}회, 당첨 회원 ${d.winner}</p><h3>${won(d.amount)}</h3><p>${d.reason}</p>${p('전달일',d.date)}${p('사용 목적',d.use)}${p('이후 소식',d.after)}${link(d.video,'전달 영상 보기')}</article>`).join('');
-$('#sum').innerHTML=`<tr><td>현재 회원</td><td>${D.members}명</td></tr><tr><td>확인된 방송 회차</td><td>${D.latestEpisode}회</td></tr><tr><td>등록된 후원처</td><td>${D.donations.map(d=>d.place).join(', ')}</td></tr>`;
+$('#gifts').innerHTML=D.donations.map(d=>`<article class="card">${img(d.photo)}<h3>${d.place||'후원처 추후 공개'}</h3><p>${d.ep}회, 당첨 회원 ${d.winner}</p>${d.amount?`<h3>${won(d.amount)}</h3>`:''}${d.reason?`<p>${d.reason}</p>`:''}${p('전달일',d.date)}${p('사용 목적',d.use)}${p('이후 소식',d.after)}${link(d.video,'전달 영상 보기')}</article>`).join('');
+$('#sum').innerHTML=`<tr><td>현재 회원</td><td>${D.members}명</td></tr><tr><td>확인된 방송 회차</td><td>${D.latestEpisode}회</td></tr><tr><td>등록된 후원처</td><td>${D.donations.map(d=>d.place).filter(Boolean).join(', ')}</td></tr>`;
 function firstWed(){const now=new Date();for(let m=0;m<3;m++){const d=new Date(Date.UTC(now.getFullYear(),now.getMonth()+m,1,11));d.setUTCDate(1+(3-d.getUTCDay()+7)%7);if(d>now)return d.toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'full'})+' 오후 8시'}}
 $('#next').innerHTML=`<h3>다음 방송: ${D.next.date||firstWed()}</h3><p>다음 출연자: ${D.next.guest||'추후 안내'}</p>${link(D.liveUrl,'생방송 보기 · 다시보기')}${D.notices.map(n=>p('공지',n)).join('')}${D.drawResults.map(n=>p('추첨 결과',n)).join('')}`;
 </script></body></html>
